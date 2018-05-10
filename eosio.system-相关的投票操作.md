@@ -28,9 +28,9 @@ eos/contracts/eosio.system/eosio.system.abi文件中记录了详细的方法和�
 
  $./cleos create account eosio eosio.token EOS8cMSi7eiGXC8oWcNfYFf83BRToBoKS4Dp46ERA6Hkb1cCwMn42 EOS8cMSi7eiGXC8oWcNfYFf83BRToBoKS4Dp46ERA6Hkb1cCwMn42
 
- $./cleos set contract eosio.token ../../contracts/eosio.token/ -p eosio.token```
+ $./cleos set contract eosio.token ../../contracts/eosio.token/ -p eosio.token
 
- $./cleos wallet import 5KCMWRwb8GD7L58ok2TgsSn7di21izSEqrgoh5LxxDVaHd8YqF1```
+ $./cleos wallet import 5KCMWRwb8GD7L58ok2TgsSn7di21izSEqrgoh5LxxDVaHd8YqF1
 
  $./cleos create account eosio producer EOS6BQEU1SSJvJJpHi5YoaWdtAJxLbKkD8xSVT7Xyk9jBebnaXQgk EOS6BQEU1SSJvJJpHi5YoaWdtAJxLbKkD8xSVT7Xyk9jBebnaXQgk
 ```
@@ -40,9 +40,9 @@ eos/contracts/eosio.system/eosio.system.abi文件中记录了详细的方法和�
 创建三个账户，voter producer proxy。账户创建可以根据需要，这里我就用到了
 
 ```
-> $./cleos wallet import 5KH7WatDfdngs4FuEa4ngAGPsgTsTVHwKUBjaAi1F7MT8FLePYP
+ $./cleos wallet import 5KH7WatDfdngs4FuEa4ngAGPsgTsTVHwKUBjaAi1F7MT8FLePYP
 
-> $./cleos create account eosio voter EOS7XJouR3hFbdp9Ym9SqyzEHM4ymhJTFUKLWvnK7DTNJW7BNG9hd EOS7XJouR3hFbdp9Ym9SqyzEHM4ymhJTFUKLWvnK7DTNJW7BNG9hd
+ $./cleos create account eosio voter EOS7XJouR3hFbdp9Ym9SqyzEHM4ymhJTFUKLWvnK7DTNJW7BNG9hd EOS7XJouR3hFbdp9Ym9SqyzEHM4ymhJTFUKLWvnK7DTNJW7BNG9hd
 ```
 ```
  $./cleos wallet import 5KCMWRwb8GD7L58ok2TgsSn7di21izSEqrgoh5LxxDVaHd8YqF1
