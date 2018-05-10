@@ -7,62 +7,64 @@
 我们这里目前也根据插件测试方法的部署环境搭建了两个节点
 
 BP节点：
-> $ ./nodeos -d ~/eos.data/producer_node --config-dir ~/eos.data/producer_node -l ~/eos.data/logging.json --http-server-address "" -p eosio -e
-
+```
+ $ ./nodeos -d ~/eos.data/producer_node --config-dir ~/eos.data/producer_node -l ~/eos.data/logging.json --http-server-address "" -p eosio -e
+```
 全节点（不出块）：
-> $ ./nodeos -d ~/eos.data/generator_node --config-dir ~/eos.data/generator_node -l ~/eos.data/logging.json  --plugin eosio::wallet_api_plugin --plugin eosio::chain_api_plugin --p2p-peer-address localhost:9876 --p2p-listen-endpoint localhost:5555
-
+```
+ $ ./nodeos -d ~/eos.data/generator_node --config-dir ~/eos.data/generator_node -l ~/eos.data/logging.json  --plugin eosio::wallet_api_plugin --plugin eosio::chain_api_plugin --p2p-peer-address localhost:9876 --p2p-listen-endpoint localhost:5555
+```
 ### 节点启动之后，需要创建钱包，部署eosio.token合约，给eosio发布代币
+```
+ $ ./cleos wallet create
+ 
+ $ ./cleos set contract eosio ~/eos/build.release/contracts/eosio.bios/ 
+ 
+ $ ./cleos wallet import 5Kc4kYKiDMHdamai8QHcZ7jTUN5JvbLQJMZTSGtsEPXrZRqypnM
+ 
+ $ ./cleos create account eosio eosio.token EOS6LuHe5T9GcXP4ZbDND1z1yp6qU3uw84AhU6ohYUWExTmgBZEGW EOS6LuHe5T9GcXP4ZbDND1z1yp6qU3uw84AhU6ohYUWExTmgBZEGW
 
-> $ ./cleos wallet create
-> 
-> $ ./cleos set contract eosio ~/eos/build.release/contracts/eosio.bios/ 
-> 
-> $ ./cleos wallet import 5Kc4kYKiDMHdamai8QHcZ7jTUN5JvbLQJMZTSGtsEPXrZRqypnM
-> 
-> $ ./cleos create account eosio eosio.token EOS6LuHe5T9GcXP4ZbDND1z1yp6qU3uw84AhU6ohYUWExTmgBZEGW EOS6LuHe5T9GcXP4ZbDND1z1yp6qU3uw84AhU6ohYUWExTmgBZEGW
-> 
-> $ ./cleos set contract eosio.token ../../contracts/eosio.token/ -p eosio.token@active
-> 
-> $ ./cleos push action eosio.token create '[ "eosio", "1000000000.0000 EOS", 0, 0, 0]' -p eosio.token
-
+ $ ./cleos set contract eosio.token ../../contracts/eosio.token/ -p eosio.token@active
+ 
+ $ ./cleos push action eosio.token create '[ "eosio", "1000000000.0000 EOS", 0, 0, 0]' -p eosio.token
+```
 ### 创建user1 user2 user3 user4 四个账户
-
-> $ ./cleos wallet import 5KZeRRaMw5QpWvwSpRxCK1ib3UyqZaQ6mDLdmJRZMvuQk72P6KJ
-> 
-> $ ./cleos wallet import 5JiUe8J3mVxut5djhCFtysVUFhUV1LJcDzPjB16j3D48AXfbz2D
-> 
-> $ ./cleos wallet import 5JjAmWyrb1TVLkAm8d4h6kqr1BiE1YCHsgDXvLyFQZbyq3i2kd8
-> 
-> $ ./cleos wallet import 5JQKEf9ZVTAGt29KWqdfww8Mr65NUNQ7Y9S2zaomNa7Q3BtnwB4
-
-
-> $ ./cleos create account eosio user1 EOS6FhDpkkBmZPBrANjfU7z8rBDgm8xwaYLAg8qBsLYR2AG25APcb EOS6FhDpkkBmZPBrANjfU7z8rBDgm8xwaYLAg8qBsLYR2AG25APcb
-> 
-> $ ./cleos create account eosio user2 EOS5JaXkrizggfLXoQ5qACvZJVCheJdR3ipKJk6pnF7o5N5uaseMP EOS5JaXkrizggfLXoQ5qACvZJVCheJdR3ipKJk6pnF7o5N5uaseMP
-> 
-> $ ./cleos create account eosio user3 EOS7waz27CKeMY6KVREJVjn8PY9WP23G6h77hKu4J5ZXSecj5iTAp EOS7waz27CKeMY6KVREJVjn8PY9WP23G6h77hKu4J5ZXSecj5iTAp
-> 
-> $ ./cleos create account eosio user4 EOS8HyXtXUia42G1bFWxx9ThXx2YzQq5UeeXkYaPkQfMdSUy4aBgq EOS8HyXtXUia42G1bFWxx9ThXx2YzQq5UeeXkYaPkQfMdSUy4aBgq
-
+```
+ $ ./cleos wallet import 5KZeRRaMw5QpWvwSpRxCK1ib3UyqZaQ6mDLdmJRZMvuQk72P6KJ
+ 
+ $ ./cleos wallet import 5JiUe8J3mVxut5djhCFtysVUFhUV1LJcDzPjB16j3D48AXfbz2D
+ 
+ $ ./cleos wallet import 5JjAmWyrb1TVLkAm8d4h6kqr1BiE1YCHsgDXvLyFQZbyq3i2kd8
+ 
+ $ ./cleos wallet import 5JQKEf9ZVTAGt29KWqdfww8Mr65NUNQ7Y9S2zaomNa7Q3BtnwB4
+```
+```
+ $ ./cleos create account eosio user1 EOS6FhDpkkBmZPBrANjfU7z8rBDgm8xwaYLAg8qBsLYR2AG25APcb EOS6FhDpkkBmZPBrANjfU7z8rBDgm8xwaYLAg8qBsLYR2AG25APcb
+ 
+ $ ./cleos create account eosio user2 EOS5JaXkrizggfLXoQ5qACvZJVCheJdR3ipKJk6pnF7o5N5uaseMP EOS5JaXkrizggfLXoQ5qACvZJVCheJdR3ipKJk6pnF7o5N5uaseMP
+ 
+ $ ./cleos create account eosio user3 EOS7waz27CKeMY6KVREJVjn8PY9WP23G6h77hKu4J5ZXSecj5iTAp EOS7waz27CKeMY6KVREJVjn8PY9WP23G6h77hKu4J5ZXSecj5iTAp
+ 
+ $ ./cleos create account eosio user4 EOS8HyXtXUia42G1bFWxx9ThXx2YzQq5UeeXkYaPkQfMdSUy4aBgq EOS8HyXtXUia42G1bFWxx9ThXx2YzQq5UeeXkYaPkQfMdSUy4aBgq
+```
 ### 给四个账户中分别存储一些EOS
-
-> $ ./cleos push action eosio.token issue '[ "user1", "1000000.0000 EOS", "memo" ]' -p eosio
-> 
-> $ ./cleos push action eosio.token issue '[ "user2", "1000000.0000 EOS", "memo" ]' -p eosio
-> 
-> $ ./cleos push action eosio.token issue '[ "user3", "1000000.0000 EOS", "memo" ]' -p eosio
-> 
-> $ ./cleos push action eosio.token issue '[ "user4", "1000000.0000 EOS", "memo" ]' -p eosio
-
+```
+ $ ./cleos push action eosio.token issue '[ "user1", "1000000.0000 EOS", "memo" ]' -p eosio
+ 
+ $ ./cleos push action eosio.token issue '[ "user2", "1000000.0000 EOS", "memo" ]' -p eosio
+ 
+ $ ./cleos push action eosio.token issue '[ "user3", "1000000.0000 EOS", "memo" ]' -p eosio
+ 
+ $ ./cleos push action eosio.token issue '[ "user4", "1000000.0000 EOS", "memo" ]' -p eosio
+```
 查看user1 中的余额是否正确
-
-> $ ./cleos get  currency balance eosio.token user1 EOS
-
+```
+ $ ./cleos get  currency balance eosio.token user1 EOS
+```
 ### 启动js脚本
-
-> $ node eostest.js
-
+```
+ $ node eostest.js
+```
 
 
 
