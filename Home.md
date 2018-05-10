@@ -1,1 +1,2 @@
-这里我们主要是写如何测试eosio的性能
+这里我们主要是写如何测试eosio的性能，主要使用了两种方法测试
+[自带插件](https://github.com/eosstore/eos_test/wiki/eosio%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95-js%E6%96%B9%E5%BC%8F)
