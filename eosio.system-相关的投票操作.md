@@ -65,16 +65,16 @@ eos/contracts/eosio.system/eosio.system.abi文件中记录了详细的方法和�
 
 > $./cleos push action eosio delegatebw '{"from":"voter","receiver":"voter","stake_net_quantity":"23.0000 EOS","stake_cpu_quantity":"20.0000 EOS","stake_storage_quantity":"10.0000 EOS"}' -p voter
 
-> executed transaction: 9473af3a6b5fb0de3306a3c14d7cb08a2b18ac82458c88febc8e688a2d9882d0 288 bytes 150528 cycles
-
->  eosio <= eosio::delegatebw {"from":"voter","receiver":"voter","stake_net_quantity":"23.0000 EOS","stake_cpu_quantity":"20.0000 ...
-
->  eosio.token <= eosio.token::transfer {"from":"voter","to":"eosio","quantity":"53.0000 EOS","memo":"stake bandwidth"}
->  transfer
-> 
->  voter <= eosio.token::transfer {"from":"voter","to":"eosio","quantity":"53.0000 EOS","memo":"stake bandwidth"}
-> 
->  eosio <= eosio.token::transfer {"from":"voter","to":"eosio","quantity":"53.0000 EOS","memo":"stake bandwidth"}
+>  executed transaction: 9473af3a6b5fb0de3306a3c14d7cb08a2b18ac82458c88febc8e688a2d9882d0 288 bytes 150528 cycles
+>                                                                                                                 
+>   eosio <= eosio::delegatebw {"from":"voter","receiver":"voter","stake_net_quantity":"23.0000 EOS","stake_cpu_quantity":"20.0000 ...
+>  
+>   eosio.token <= eosio.token::transfer {"from":"voter","to":"eosio","quantity":"53.0000 EOS","memo":"stake bandwidth"}
+>   transfer
+>  
+>   voter <= eosio.token::transfer {"from":"voter","to":"eosio","quantity":"53.0000 EOS","memo":"stake bandwidth"}
+>  
+>   eosio <= eosio.token::transfer {"from":"voter","to":"eosio","quantity":"53.0000 EOS","memo":"stake bandwidth"}
 
 ### 7.投票给producer
 
