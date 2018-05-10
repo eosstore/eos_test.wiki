@@ -1,5 +1,5 @@
-   eosio自带了一个测试交易的插件txn_test_gen_plugin，这个插件提供了一种方法，可以在货币契约上每秒生成给定的事务量。它在内部运行到eosd以减少开销。
-   下面利用txn_test_gen_plugin插件测试eos的性能。
+   eosio自带了一个测试交易的插件**txn_test_gen_plugin**，这个插件提供了一种方法，可以在货币契约上每秒生成给定的事务量。它在内部运行到eosd以减少开销。
+   **txn_test_gen_plugin**插件测试eos的性能操作如下：
 
 ***
 
